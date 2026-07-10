@@ -1,0 +1,5 @@
+import { X } from 'lucide-react';
+export function ConfirmDialog({ open, title, description, confirmText = 'ยืนยัน', danger = false, onConfirm, onClose }: { open: boolean; title: string; description: string; confirmText?: string; danger?: boolean; onConfirm: () => void | Promise<void>; onClose: () => void }) {
+  if (!open) return null;
+  return <div className="fixed inset-0 z-50 flex items-end bg-slate-950/50 p-0 sm:items-center sm:justify-center sm:p-4" role="dialog" aria-modal="true"><div className="safe-bottom w-full rounded-t-3xl bg-white p-5 dark:bg-slate-900 sm:max-w-md sm:rounded-3xl"><div className="flex items-start justify-between gap-3"><div><h2 className="text-lg font-bold">{title}</h2><p className="mt-2 text-sm text-slate-500">{description}</p></div><button type="button" aria-label="ปิด" onClick={onClose}><X/></button></div><div className="mt-6 grid grid-cols-2 gap-3"><button type="button" className="btn-secondary" onClick={onClose}>ยกเลิก</button><button type="button" className={danger ? 'btn-danger' : 'btn-primary'} onClick={() => void onConfirm()}>{confirmText}</button></div></div></div>;
+}
